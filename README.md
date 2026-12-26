@@ -12,7 +12,13 @@ Compare a test order with GA4, Meta Pixel and Conversions API purchase records. 
 
 ## Try it locally
 
-Use Node.js 20+ for the CLI and Node 22.13+ or 24 for development. This project is available from source. The npm package has not been published.
+Use Node.js 20+ for the CLI and Node 22.13+ or 24 for development. Try the built-in scenario without installing a global command.
+
+```sh
+npx checkout-inspector@0.1.0 demo
+```
+
+To build the demo and run the examples from source, use
 
 ```sh
 git clone https://github.com/alexkolovsky/checkout-inspector.git
@@ -43,7 +49,7 @@ Change `retry-42` to `sale-42` on the server record. Both rows now show `ID 01`.
 
 ## Run your own test
 
-After building, `npm link` makes the local command available on your PATH. You can also replace `checkout-inspector` with `node dist/cli.js` throughout.
+Install the CLI with `npm install -g checkout-inspector`. Run the examples below from the project directory. With a local build, replace `checkout-inspector` with `node dist/cli.js` throughout.
 
 ```sh
 checkout-inspector demo
@@ -80,8 +86,10 @@ For a GitHub Actions job in a checkout of this repository, after setting up Node
 
 ## Use in a test harness
 
+Install the ESM package in your project with `npm install --save-dev checkout-inspector`.
+
 ```js
-import { inspect, renderHtml } from './dist/index.js';
+import { inspect, renderHtml } from 'checkout-inspector';
 
 const report = inspect({
   event: 'purchase',
