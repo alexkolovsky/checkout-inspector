@@ -104,6 +104,8 @@ This is a local comparison of supplied records. It does not connect to a store, 
 
 Use [Tag Assistant](https://support.google.com/tagassistant/answer/10039345?hl=en) to trace live Google tags and [Google’s validation server](https://developers.google.com/analytics/devguides/collection/protocol/ga4/validating-events) to validate Measurement Protocol payloads. Checkout Inspector answers a separate question about the agreement between the test order and captured records.
 
+For an earlier check of storefront markup, [ShipCheck](https://github.com/alexkolovsky/shipcheck) looks for duplicate tag setup on a URL or local build.
+
 ## Architecture and roadmap
 
 `src/input.ts` validates and normalizes the capture. Independent functions in `src/rules/` check common fields, GA4, Meta and the order ledger. `src/index.ts` assigns display aliases and sorts the findings. The CLI, report and demo use this same engine. The demo build bundles local code and CSS into HTML.
@@ -112,4 +114,4 @@ Next candidates are versioned import adapters, explicit refund fixtures and opti
 
 ## Author
 
-[Alex Kolovskiy](https://kolovsky.dev/), lead software engineer specializing in ecommerce, checkout and payments. Read the [purchase-tracking case study](https://kolovsky.dev/work/purchase-tracking/), try the [checkout checklist](https://kolovsky.dev/checkout-check/) or [discuss a tracking issue](https://kolovsky.dev/contact/?utm_source=github&utm_medium=referral&utm_campaign=checkout-inspector).
+[Alex Kolovskiy](https://kolovsky.dev/), lead software engineer specializing in ecommerce, checkout and payments. Read about [GA4 and Meta purchase tracking](https://kolovsky.dev/work/purchase-tracking/) and [wallet payment attribution](https://kolovsky.dev/work/wallets/). Try the [checkout checklist](https://kolovsky.dev/checkout-check/) or [discuss a tracking issue](https://kolovsky.dev/contact/?utm_source=github&utm_medium=referral&utm_campaign=checkout-inspector).
