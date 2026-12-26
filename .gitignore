@@ -1,0 +1,9 @@
+dist/
+coverage/
+node_modules/
+*.log
+.DS_Store
+.env*
+report.html
+local/
+.test-build

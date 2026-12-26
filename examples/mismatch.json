@@ -1,0 +1,33 @@
+{
+  "orders": [
+    {
+      "id": "TEST-42",
+      "currency": "USD",
+      "net": 80,
+      "gross": 94,
+      "paymentMethod": "card"
+    }
+  ],
+  "expected": ["meta"],
+  "metaRevenue": "gross",
+  "events": [
+    {
+      "platform": "meta",
+      "source": "browser",
+      "orderId": "TEST-42",
+      "name": "Purchase",
+      "eventID": "sale-42",
+      "currency": "USD",
+      "value": 94
+    },
+    {
+      "platform": "meta",
+      "source": "server",
+      "orderId": "TEST-42",
+      "event_name": "Purchase",
+      "event_id": "retry-42",
+      "currency": "USD",
+      "value": 94
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "orders": [
+    {
+      "id": "TEST-42",
+      "currency": "USD",
+      "net": 80,
+      "gross": 94,
+      "paymentMethod": "card"
+    }
+  ],
+  "expected": ["ga4"],
+  "events": [
+    {
+      "event": "purchase",
+      "ecommerce": {
+        "transaction_id": "TEST-42",
+        "value": 94,
+        "currency": "USD",
+        "shipping": 6,
+        "tax": 8,
+        "items": [
+          {
+            "item_id": "JOURNAL",
+            "quantity": 2,
+            "price": 40,
+            "discount": 5
+          }
+        ]
+      }
+    }
+  ]
+}

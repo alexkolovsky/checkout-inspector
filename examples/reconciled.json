@@ -1,0 +1,50 @@
+{
+  "orders": [
+    {
+      "id": "TEST-42",
+      "currency": "USD",
+      "net": 80,
+      "gross": 94,
+      "paymentMethod": "card"
+    }
+  ],
+  "expected": ["ga4", "meta"],
+  "metaRevenue": "gross",
+  "events": [
+    {
+      "transaction_id": "TEST-42",
+      "value": 80,
+      "currency": "USD",
+      "shipping": 6,
+      "tax": 8,
+      "items": [
+        {
+          "item_id": "JOURNAL",
+          "quantity": 2,
+          "price": 40,
+          "discount": 5
+        }
+      ],
+      "platform": "ga4",
+      "paymentMethod": "card"
+    },
+    {
+      "platform": "meta",
+      "source": "browser",
+      "orderId": "TEST-42",
+      "name": "Purchase",
+      "eventID": "sale-42",
+      "currency": "USD",
+      "value": 94
+    },
+    {
+      "platform": "meta",
+      "source": "server",
+      "orderId": "TEST-42",
+      "event_name": "Purchase",
+      "event_id": "sale-42",
+      "currency": "USD",
+      "value": 94
+    }
+  ]
+}

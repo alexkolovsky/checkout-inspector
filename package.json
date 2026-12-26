@@ -1,0 +1,60 @@
+{
+  "name": "checkout-inspector",
+  "version": "0.1.0",
+  "description": "Reconcile test orders with GA4, Meta Pixel and Conversions API purchase events locally.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alex Kolovskiy (https://kolovsky.dev/)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexkolovsky/checkout-inspector.git"
+  },
+  "homepage": "https://github.com/alexkolovsky/checkout-inspector#readme",
+  "keywords": [
+    "ecommerce",
+    "ga4",
+    "meta-pixel",
+    "conversions-api",
+    "analytics",
+    "datalayer",
+    "deduplication",
+    "checkout",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "checkout-inspector": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "docs/*.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/demo.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test .test-build/tests/*.test.js",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.15.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.1.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.48.0"
+  }
+}
