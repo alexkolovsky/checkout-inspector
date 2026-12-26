@@ -4,6 +4,8 @@
 
 Compare a test order with GA4, Meta Pixel and Conversions API purchase records. Spot different browser and server IDs, a replayed confirmation page or shipping counted as product revenue. Run the same checks in a terminal, in CI or in an offline browser tab.
 
+**[Try the live demo](https://alexkolovsky.github.io/checkout-inspector/)** · Start with synthetic data. The demo runs entirely in your browser.
+
 ![A single order with two different Meta event IDs in the offline demo](docs/demo.png)
 
 [Input formats](docs/input.md) · [Rule reference and sources](docs/rules.md) · [Mobile view](docs/mobile.png) · [HTML report](docs/report.png)
