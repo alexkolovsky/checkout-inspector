@@ -1,21 +1,59 @@
-import { inspect, parseCapture } from '../src/index.js';
+import { inspect, parseCapture, renderHtml, type Report } from '../src/index.js';
 import { scenarios } from '../src/scenarios.js';
 import { results } from '../src/report.js';
+import { guidance } from './guidance.js';
 
 const input = document.querySelector('textarea')!;
 const output = document.querySelector<HTMLElement>('#results')!;
 const file = document.querySelector<HTMLInputElement>('#file')!;
 const buttons = document.querySelectorAll<HTMLButtonElement>('nav button');
+const help = document.querySelector<HTMLElement>('#help')!;
+const exportArea = document.querySelector<HTMLElement>('#export')!;
+const caseLink = document.querySelector<HTMLAnchorElement>('#case')!;
 let revision = 0;
+let current: Report | undefined;
+
+function clearReport(message: string) {
+  current = undefined;
+  help.hidden = exportArea.hidden = true;
+  output.textContent = message;
+}
+
 function update(active = -1) {
   revision++;
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(active === i)));
   try {
-    output.innerHTML = results(inspect(parseCapture(input.value)));
+    const report = inspect(parseCapture(input.value));
+    output.innerHTML = results(report);
+    const next = guidance(report);
+    document.querySelector('#topic')!.textContent = next.title;
+    document.querySelector('#advice')!.textContent = next.detail;
+    caseLink.textContent = next.wallets
+      ? 'Read the wallet case study ↗'
+      : 'Read the GA4 and Meta case study ↗';
+    caseLink.href =
+      'https://kolovsky.dev/work/' +
+      (next.wallets ? 'wallets' : 'purchase-tracking') +
+      '/?utm_source=checkout-inspector&utm_medium=referral&utm_campaign=checkout-inspector&utm_content=demo_case';
+    current = report;
+    help.hidden = exportArea.hidden = false;
   } catch (error) {
-    output.textContent = (error as Error).message;
+    clearReport((error as Error).message);
   }
 }
+
+document.querySelector('#download')!.addEventListener('click', () => {
+  if (!current) return;
+  const url = URL.createObjectURL(
+    new Blob([renderHtml(current)], { type: 'text/html;charset=utf-8' }),
+  );
+  const link = document.createElement('a');
+  link.download = 'checkout-inspector-report.html';
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+
 buttons.forEach(
   (button, i) =>
     (button.onclick = () => {
@@ -29,13 +67,14 @@ file.onchange = async () => {
   if (!selected) return;
   file.value = '';
   const ticket = ++revision;
+  clearReport('Reading file…');
   try {
     const text = await selected.text();
     if (ticket !== revision) return;
     input.value = text;
     update();
   } catch {
-    if (ticket === revision) output.textContent = 'Could not read this file.';
+    if (ticket === revision) clearReport('Could not read this file.');
   }
 };
 input.oninput = () => update();
