@@ -1,3 +1,4 @@
+import { icon } from './icons.js';
 import type { Receipt, Report } from './index.js';
 import { css } from './styles.js';
 
@@ -54,12 +55,31 @@ function scope(report: Report) {
     .join(' ');
 }
 
-export const masthead = `<header><div><i aria-hidden="true"></i>Checkout Inspector</div><small>Local analysis</small></header>`;
+export const masthead = `<h1><svg aria-hidden="true" width="32" height="34" viewBox="0 0 32 34" fill="none">
+<path fill="currentColor" d="M3 3a2 2 0 0 1 2-2h22a2 2 0 0 1 2 2v29l-4.33-3-4.34 3L16 29l-4.33 3-4.34-3L3 32z"/>
+<path stroke="white" stroke-width="2.5" d="M9 9h14M9 15h14M9 21h8"/></svg>Checkout Inspector</h1>
+<span class="local">${icon('lock')}Runs locally</span>`;
+
+function counts({ errors, warnings }: Report) {
+  if (!errors && !warnings) return `<span class="pass">${icon('check')}No issues</span>`;
+  return `<span class="${errors ? 'error' : ''}">${icon('error')}${errors} error${errors === 1 ? '' : 's'}</span>
+  <span class="${warnings ? 'warning' : ''}">${icon('warning')}${warnings} warning${warnings === 1 ? '' : 's'}</span>`;
+}
+
+export function inputError(message: string) {
+  return `<div class="tools"><h2>${icon('trace')}Event trace</h2></div>
+  <p class="input-error">${icon('error')}${escape(message)}</p>`;
+}
+
 export function results(report: Report) {
   const findings = report.findings
     .map(
       (f) =>
-        `<section class="finding"><small>${escape(f.severity)} / ${escape(f.code)}</small><h3>${escape(f.message)}</h3><p>${escape(f.fix)}</p><code>${escape(f.at)}</code></section>`,
+        `<section class="finding">
+        <div class="rule"><code class="${f.severity === 'warning' ? 'warning' : 'error'}">${icon(f.severity)}<span class="sr-only">${escape(f.severity)} </span>${escape(f.code)}</code><span>${escape(f.at)}</span></div>
+        <h3>${escape(f.message)}</h3>
+        <p><strong>Suggested fix</strong>${escape(f.fix)}</p>
+        </section>`,
     )
     .join('');
   const [first, second] = report.events;
@@ -73,21 +93,32 @@ export function results(report: Report) {
     first.key !== '—' &&
     second.key !== '—';
   const signal = pair ? (first.key === second.key ? 'same' : 'different') : '';
+  const hasMeta = report.events.some((event) => event.platform === 'meta');
+  const hasGA4 = report.events.some((event) => event.platform === 'ga4');
+  const idLabel = hasMeta && hasGA4 ? 'ID' : hasGA4 ? 'Transaction ID' : 'Event ID';
   const rows = report.events
     .map(
       (e) =>
-        `<div class="line"><div><strong>${escape(label(e))}</strong><small>${escape(e.ref)} · ${escape(e.order)}</small></div><b>${escape(e.key)}</b><code>${escape(e.amount)}</code></div>`,
+        `<tr><td><div class="source">${icon(e.source)}<div>${escape(label(e))}<small>${escape(e.ref)}</small></div></div></td>
+        <td>${escape(e.order)}</td><td><code>${escape(e.key)}</code></td><td>${escape(e.amount)}</td></tr>`,
     )
     .join('');
-  return `<article><div class="stamp"><small>Event trace</small><strong>${escape(summary(report))}</strong></div>
- <div class="slip ${signal}">${rows || '<p>No purchase records</p>'}<p class="scope">${escape(scope(report))}</p></div>
- </article>${findings}<section class="note">${escape(note(report))}</section>`;
+  return `<article>
+  <div class="tools"><h2>${icon('trace')}Event trace</h2>${counts(report)}</div>
+  <div class="trace">
+  <table aria-label="Purchase events"><thead><tr><th>Source</th><th>Order</th><th>${idLabel}</th><th>Value</th></tr></thead>
+  <tbody class="${signal}">${rows || '<tr><td colspan="4">No purchase records</td></tr>'}</tbody></table>
+  <p class="scope">${escape(scope(report))}</p>
+  </div>
+  ${findings}
+  <p class="note">${icon(report.findings.length ? 'info' : 'check')}${escape(note(report))}</p>
+  </article>`;
 }
-export function head(script = false) {
+export function head(demoCss = '') {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; ${script ? "script-src 'unsafe-inline';" : ''} form-action 'none'; base-uri 'none'">
- <title>Checkout Inspector</title><style>${css}</style></head>`;
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; ${demoCss ? "script-src 'unsafe-inline';" : ''} form-action 'none'; base-uri 'none'">
+ <title>Checkout Inspector</title><style>${css}${demoCss}</style></head>`;
 }
 export function renderHtml(report: Report) {
-  return `${head()}<body><main class="standalone">${masthead}<h1>Purchase report<span>.</span></h1>${results(report)}</main></body></html>`;
+  return `${head()}<body><main class="standalone"><header class="bar">${masthead}</header><h2>Purchase report</h2>${results(report)}</main></body></html>`;
 }

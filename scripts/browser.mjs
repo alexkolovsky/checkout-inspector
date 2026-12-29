@@ -15,7 +15,11 @@ try {
     });
     await page.goto(pathToFileURL('dist/demo/index.html').href);
     const output = page.locator('#results');
+    const input = page.locator('textarea');
+    const highlight = page.locator('#highlight');
     assert.match(await output.innerText(), /IDs differ/);
+    assert.equal(await highlight.textContent(), (await input.inputValue()) + '\n');
+    assert.deepEqual(await output.locator('td code').allTextContents(), ['ID 01', 'ID 02']);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const topic = page.locator('#topic');
     assert.match(await topic.innerText(), /two events diverge/);
@@ -33,23 +37,28 @@ try {
     await page.getByText('Matching pair', { exact: true }).click();
     assert.match(await output.innerText(), /Matching pair/);
     assert.match(await topic.innerText(), /next order/);
-    const sample = JSON.parse(await page.locator('textarea').inputValue());
+    const sample = JSON.parse(await input.inputValue());
     sample.events[0].paymentMethod = 'wallet';
-    await page.locator('textarea').fill(JSON.stringify(sample));
+    await input.fill(JSON.stringify(sample));
     assert.match(await page.locator('#case').getAttribute('href'), /work\/wallets\//);
     await page.getByText('GA4 revenue', { exact: true }).click();
     assert.match(await output.innerText(), /Item subtotal/);
     assert.match(await topic.innerText(), /shipping or tax/);
     assert.match(await page.locator('#case').getAttribute('href'), /work\/purchase-tracking\//);
-    await page.locator('textarea').fill('{');
+    assert.match(await output.innerText(), /Transaction ID/);
+    await input.fill('{"test": "<b>example</b>"');
     assert(await page.locator('#help').isHidden());
     assert(await page.locator('#download').isHidden());
     assert.match(await output.innerText(), /Invalid JSON/);
+    assert.equal(await highlight.locator('b').count(), 0);
+    assert.equal(await input.getAttribute('aria-invalid'), 'true');
     await page.locator('#file').setInputFiles('examples/matched.json');
     await page.waitForFunction(() =>
       document.querySelector('#results').textContent.includes('Matching pair'),
     );
     assert(await page.locator('#download').isVisible());
+    assert.equal(await input.getAttribute('aria-invalid'), null);
+    assert.equal(await highlight.textContent(), (await input.inputValue()) + '\n');
     assert.deepEqual(errors, []);
   }
 } finally {

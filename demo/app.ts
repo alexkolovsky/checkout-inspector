@@ -1,6 +1,7 @@
 import { inspect, parseCapture, renderHtml, type Report } from '../src/index.js';
 import { scenarios } from '../src/scenarios.js';
-import { results } from '../src/report.js';
+import { editor } from './editor.js';
+import { inputError, results } from '../src/report.js';
 import { guidance } from './guidance.js';
 
 const input = document.querySelector('textarea')!;
@@ -10,21 +11,25 @@ const buttons = document.querySelectorAll<HTMLButtonElement>('nav button');
 const help = document.querySelector<HTMLElement>('#help')!;
 const exportArea = document.querySelector<HTMLElement>('#export')!;
 const caseLink = document.querySelector<HTMLAnchorElement>('#case')!;
+const paint = editor(input);
 let revision = 0;
 let current: Report | undefined;
 
-function clearReport(message: string) {
+function clearReport(message?: string) {
   current = undefined;
   help.hidden = exportArea.hidden = true;
-  output.textContent = message;
+  if (message) output.innerHTML = inputError(message);
+  else output.textContent = 'Reading file…';
 }
 
 function update(active = -1) {
   revision++;
+  paint();
   buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(active === i)));
   try {
     const report = inspect(parseCapture(input.value));
     output.innerHTML = results(report);
+    input.removeAttribute('aria-invalid');
     const next = guidance(report);
     document.querySelector('#topic')!.textContent = next.title;
     document.querySelector('#advice')!.textContent = next.detail;
@@ -38,6 +43,7 @@ function update(active = -1) {
     current = report;
     help.hidden = exportArea.hidden = false;
   } catch (error) {
+    input.setAttribute('aria-invalid', 'true');
     clearReport((error as Error).message);
   }
 }
@@ -67,7 +73,7 @@ file.onchange = async () => {
   if (!selected) return;
   file.value = '';
   const ticket = ++revision;
-  clearReport('Reading file…');
+  clearReport();
   try {
     const text = await selected.text();
     if (ticket !== revision) return;
