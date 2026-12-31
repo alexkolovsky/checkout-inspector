@@ -24,7 +24,7 @@ try {
     const topic = page.locator('#topic');
     assert.match(await topic.innerText(), /two events diverge/);
     const contact = new URL(await page.locator('.primary').getAttribute('href'));
-    assert.equal(contact.origin + contact.pathname, 'https://kolovsky.dev/contact/');
+    assert.equal(contact.origin + contact.pathname, 'https://kolovskiy.com/contact/');
     assert.equal(contact.searchParams.get('project'), 'checkout-inspector');
     assert.equal(contact.searchParams.get('utm_content'), 'demo_contact');
     const download = page.waitForEvent('download');
@@ -33,7 +33,7 @@ try {
     assert.equal(file.suggestedFilename(), 'checkout-inspector-report.html');
     const html = await readFile(await file.path(), 'utf8');
     assert.match(html, /IDs differ/);
-    assert.doesNotMatch(html, /TEST-42|sale-42|retry-42|kolovsky\.dev|<script/i);
+    assert.doesNotMatch(html, /TEST-42|sale-42|retry-42|kolovskiy\.com|kolovsky\.dev|<script/i);
     await page.getByText('Matching pair', { exact: true }).click();
     assert.match(await output.innerText(), /Matching pair/);
     assert.match(await topic.innerText(), /next order/);
