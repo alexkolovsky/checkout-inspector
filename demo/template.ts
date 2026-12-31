@@ -38,7 +38,7 @@ ${scenarios.map((s, i) => `<button>${icon(symbols[i]!)}${s.title}</button>`).joi
 <aside id="help" aria-labelledby="topic" hidden>
 <div><small>Next check</small><h2 id="topic"></h2><p id="advice"></p></div>
 <div class="links">
-<a class="primary" href="https://kolovsky.dev/contact/?project=checkout-inspector&amp;${campaign}&amp;utm_content=demo_contact" ${external}>Discuss a tracking issue with Alex ↗</a>
+<a class="primary" href="https://kolovskiy.com/contact/?project=checkout-inspector&amp;${campaign}&amp;utm_content=demo_contact" ${external}>Discuss a tracking issue with Alex ↗</a>
 <a id="case" ${external}></a>
 </div>
 </aside>
