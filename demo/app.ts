@@ -37,7 +37,7 @@ function update(active = -1) {
       ? 'Read the wallet case study ↗'
       : 'Read the GA4 and Meta case study ↗';
     caseLink.href =
-      'https://kolovsky.dev/work/' +
+      'https://kolovskiy.com/work/' +
       (next.wallets ? 'wallets' : 'purchase-tracking') +
       '/?utm_source=checkout-inspector&utm_medium=referral&utm_campaign=checkout-inspector&utm_content=demo_case';
     current = report;

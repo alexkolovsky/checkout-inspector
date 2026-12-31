@@ -4,7 +4,7 @@
   "description": "Reconcile test orders with GA4, Meta Pixel and Conversions API purchase events locally.",
   "type": "module",
   "license": "MIT",
-  "author": "Alex Kolovskiy (https://kolovsky.dev/)",
+  "author": "Alex Kolovskiy (https://kolovskiy.com/)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alexkolovsky/checkout-inspector.git"
