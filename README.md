@@ -124,4 +124,4 @@ Next candidates are versioned import adapters, explicit refund fixtures and opti
 
 ## Author
 
-[Alex Kolovskiy](https://kolovsky.dev/), lead software engineer specializing in ecommerce, checkout and payments. Read about [GA4 and Meta purchase tracking](https://kolovsky.dev/work/purchase-tracking/) and [wallet payment attribution](https://kolovsky.dev/work/wallets/). Try the [checkout checklist](https://kolovsky.dev/checkout-check/) or [discuss a tracking issue](https://kolovsky.dev/contact/?utm_source=github&utm_medium=referral&utm_campaign=checkout-inspector).
+[Alex Kolovskiy](https://kolovskiy.com/), ecommerce engineer working on checkout and payments. Read about [GA4 and Meta purchase tracking](https://kolovskiy.com/work/purchase-tracking/) and [wallet payment attribution](https://kolovskiy.com/work/wallets/). Try the [checkout checklist](https://kolovskiy.com/checkout-check/) or [discuss a tracking issue](https://kolovskiy.com/contact/?utm_source=github&utm_medium=referral&utm_campaign=checkout-inspector).
